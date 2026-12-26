@@ -73,11 +73,11 @@ export function QRConnect({ roomCode, secondsLeft, expired, status, onNewRoom, o
         </button>
       </div>
 
-      <div className="flex flex-wrap items-center justify-center gap-2.5 w-full">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full">
         <button
           type="button"
           onClick={() => copyText(shareUrl, setCopiedLink)}
-          className="flex-1 min-w-[130px] inline-flex items-center justify-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-sm font-medium text-zinc-800 hover:bg-zinc-50 transition"
+          className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-sm font-medium text-zinc-800 hover:bg-zinc-50 active:scale-[0.98] transition cursor-pointer"
         >
           {copiedLink ? <Check className="h-4 w-4 text-emerald-600" /> : <Copy className="h-4 w-4" />}
           {copiedLink ? 'Link Copied' : 'Copy Link'}
@@ -85,7 +85,7 @@ export function QRConnect({ roomCode, secondsLeft, expired, status, onNewRoom, o
         <button
           type="button"
           onClick={handleShareWhatsApp}
-          className="flex-1 min-w-[150px] inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2.5 text-sm font-medium text-white hover:bg-emerald-700 transition"
+          className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2.5 text-sm font-medium text-white shadow-xs hover:bg-emerald-700 active:scale-[0.98] transition cursor-pointer"
         >
           <Share2 className="h-4 w-4" />
           Share on WhatsApp

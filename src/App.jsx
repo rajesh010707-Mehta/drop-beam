@@ -94,18 +94,25 @@ VITE_SUPABASE_ANON_KEY=your-anon-key`}
   }
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center p-4 sm:p-6">
+    <div className="min-h-screen flex flex-col items-center justify-center px-3.5 py-6 sm:p-6">
       <div className="w-full max-w-xl">
-        <header className="flex items-center justify-between gap-3 mb-4 px-1">
+        <header className="flex flex-wrap items-center justify-between gap-2.5 mb-4 px-1">
           <div className="flex items-center gap-2.5">
-            <div className="h-8 w-8 rounded-xl bg-zinc-900 text-white flex items-center justify-center text-sm font-bold shadow-xs">
+            <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-zinc-900 to-zinc-700 text-white flex items-center justify-center text-sm font-bold shadow-sm ring-1 ring-black/10">
               D
             </div>
-            <span className="text-lg font-semibold tracking-tight text-zinc-900">DropBeam</span>
+            <div>
+              <span className="text-lg font-semibold tracking-tight text-zinc-900 block leading-tight">
+                DropBeam
+              </span>
+              <span className="text-[11px] font-medium text-zinc-500 hidden sm:block">
+                Instant P2P File &amp; Clipboard Share
+              </span>
+            </div>
           </div>
 
           {isConnected && (
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 flex-wrap">
               {rtc.emojis.length === 3 && (
                 <div
                   className="clay-pill flex items-center gap-1 rounded-full bg-white/90 border border-zinc-200 px-2.5 py-1 text-sm"
@@ -115,8 +122,9 @@ VITE_SUPABASE_ANON_KEY=your-anon-key`}
                 </div>
               )}
               <div className="clay-pill inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-medium text-emerald-800">
-                <Lock className="h-3.5 w-3.5" />
-                <span>Private • End-to-End Encrypted</span>
+                <Lock className="h-3.5 w-3.5 shrink-0" />
+                <span className="hidden sm:inline">Private • End-to-End Encrypted</span>
+                <span className="sm:hidden">Encrypted</span>
               </div>
             </div>
           )}
@@ -127,36 +135,36 @@ VITE_SUPABASE_ANON_KEY=your-anon-key`}
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.2 }}
-            className="clay-card rounded-3xl p-6 space-y-5"
+            className="clay-card rounded-3xl p-4 sm:p-6 space-y-5"
           >
             {!signaling.role && (
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div className="rounded-2xl border border-zinc-200/80 bg-white/75 p-5 flex flex-col justify-between">
+              <div className="grid gap-3.5 sm:gap-4 sm:grid-cols-2">
+                <div className="rounded-2xl border border-zinc-200/80 bg-white/80 p-5 flex flex-col justify-between shadow-xs sm:hover:shadow-md sm:hover:-translate-y-0.5 transition-all">
                   <div>
-                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-zinc-900/5 text-zinc-800 mb-3">
-                      <QrCode className="h-4 w-4" />
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-700 mb-3.5">
+                      <QrCode className="h-5 w-5" />
                     </div>
-                    <h2 className="text-sm font-semibold text-zinc-900">Show QR / Code</h2>
-                    <p className="text-xs text-zinc-500 mt-1">
+                    <h2 className="text-base font-semibold text-zinc-900">Show QR / Code</h2>
+                    <p className="text-xs text-zinc-500 mt-1 leading-relaxed">
                       Doosre device se scan karke turant connect karo.
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => signaling.createRoom()}
-                    className="mt-5 w-full rounded-xl bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-zinc-800 active:scale-[0.99] transition"
+                    className="mt-5 w-full min-h-[44px] rounded-xl bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white shadow-xs hover:bg-zinc-800 active:scale-[0.98] transition cursor-pointer"
                   >
                     Create Room
                   </button>
                 </div>
 
-                <div className="rounded-2xl border border-zinc-200/80 bg-white/75 p-5 flex flex-col justify-between">
+                <div className="rounded-2xl border border-zinc-200/80 bg-white/80 p-5 flex flex-col justify-between shadow-xs sm:hover:shadow-md sm:hover:-translate-y-0.5 transition-all">
                   <div className="mb-4">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-zinc-900/5 text-zinc-800 mb-3">
-                      <Smartphone className="h-4 w-4" />
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-500/10 text-indigo-700 mb-3.5">
+                      <Smartphone className="h-5 w-5" />
                     </div>
-                    <h2 className="text-sm font-semibold text-zinc-900">Scan or Enter Code</h2>
-                    <p className="text-xs text-zinc-500 mt-1">
+                    <h2 className="text-base font-semibold text-zinc-900">Scan or Enter Code</h2>
+                    <p className="text-xs text-zinc-500 mt-1 leading-relaxed">
                       Camera se scan karo ya 6-letter code daalo.
                     </p>
                   </div>
@@ -205,14 +213,14 @@ VITE_SUPABASE_ANON_KEY=your-anon-key`}
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.2 }}
-            className="clay-card rounded-3xl p-6 space-y-5"
+            className="clay-card rounded-3xl p-4 sm:p-6 space-y-4 sm:space-y-5"
           >
             <ConnectionBadge
               mode={rtc.connectionMode}
               onShowFreeGuide={() => setShowFreeGuide(true)}
             />
 
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-sm font-medium text-zinc-800">
                 <ClipboardPaste className="h-4 w-4 text-zinc-500" />
                 <span>Live Clipboard</span>
@@ -222,7 +230,7 @@ VITE_SUPABASE_ANON_KEY=your-anon-key`}
                   type="button"
                   onClick={handleCopyClipboard}
                   disabled={!rtc.clipboardText}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-2.5 py-1 text-xs font-medium text-zinc-700 hover:bg-zinc-50 disabled:opacity-40 transition"
+                  className="min-h-[36px] inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-50 active:scale-[0.98] disabled:opacity-40 transition cursor-pointer"
                 >
                   {copiedClip ? (
                     <Check className="h-3.5 w-3.5 text-emerald-600" />
@@ -234,7 +242,7 @@ VITE_SUPABASE_ANON_KEY=your-anon-key`}
                 <button
                   type="button"
                   onClick={handleDisconnect}
-                  className="rounded-lg border border-zinc-200 bg-white px-2.5 py-1 text-xs font-medium text-zinc-600 hover:bg-zinc-50 transition"
+                  className="min-h-[36px] rounded-xl border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-600 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700 active:scale-[0.98] transition cursor-pointer"
                 >
                   Disconnect
                 </button>
