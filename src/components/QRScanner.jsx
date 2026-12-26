@@ -104,7 +104,7 @@ export function QRScanner({ initialCode = '', onJoin }) {
             setScanError('')
             setScanning(true)
           }}
-          className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-sm font-medium text-zinc-800 hover:bg-zinc-50 transition"
+          className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl border border-white/80 bg-white/75 backdrop-blur-sm px-4 py-2.5 text-sm font-medium text-zinc-800 shadow-xs hover:bg-white active:scale-[0.98] transition cursor-pointer"
         >
           <Camera className="h-4 w-4" />
           Scan QR Code
@@ -112,25 +112,25 @@ export function QRScanner({ initialCode = '', onJoin }) {
       )}
 
       {scanError && (
-        <p className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">
+        <p className="text-xs text-amber-700 bg-amber-50/90 border border-amber-200 rounded-xl px-3 py-2">
           {scanError}
         </p>
       )}
 
       <form onSubmit={handleSubmit} className="space-y-2.5">
-        <div className="flex gap-2">
+        <div className="flex items-center gap-2 w-full">
           <input
             type="text"
             value={codeInput}
             onChange={(e) => setCodeInput(formatRoomCode(e.target.value))}
             placeholder="K9M-4XP"
             maxLength={7}
-            className="flex-1 rounded-xl border border-zinc-200 bg-white px-3 py-2.5 text-center font-mono text-base tracking-widest uppercase text-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-900/15"
+            className="min-w-0 flex-1 min-h-[44px] rounded-xl border border-white/80 bg-white/75 backdrop-blur-sm px-3 py-2.5 text-center font-mono text-sm sm:text-base tracking-widest uppercase text-zinc-900 placeholder:text-zinc-400 shadow-xs focus:outline-none focus:ring-2 focus:ring-zinc-900/15 focus:bg-white"
           />
           <button
             type="submit"
             disabled={normalizeRoomCode(codeInput).length !== 6}
-            className="rounded-xl bg-zinc-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-zinc-800 disabled:opacity-40 transition"
+            className="shrink-0 min-h-[44px] rounded-xl bg-zinc-900 px-4 sm:px-5 py-2.5 text-sm font-medium text-white shadow-xs hover:bg-zinc-800 active:scale-[0.98] disabled:opacity-40 transition cursor-pointer"
           >
             Connect
           </button>

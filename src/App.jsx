@@ -139,32 +139,32 @@ VITE_SUPABASE_ANON_KEY=your-anon-key`}
           >
             {!signaling.role && (
               <div className="grid gap-3.5 sm:gap-4 sm:grid-cols-2">
-                <div className="rounded-2xl border border-zinc-200/80 bg-white/80 p-5 flex flex-col justify-between shadow-xs sm:hover:shadow-md sm:hover:-translate-y-0.5 transition-all">
+                <div className="rounded-2xl border border-white/75 bg-white/55 backdrop-blur-md p-5 flex flex-col justify-between shadow-sm sm:hover:bg-white/70 sm:hover:shadow-md sm:hover:-translate-y-0.5 transition-all">
                   <div>
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-700 mb-3.5">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-700 mb-3.5 ring-1 ring-emerald-500/20">
                       <QrCode className="h-5 w-5" />
                     </div>
                     <h2 className="text-base font-semibold text-zinc-900">Show QR / Code</h2>
-                    <p className="text-xs text-zinc-500 mt-1 leading-relaxed">
+                    <p className="text-xs text-zinc-600 mt-1 leading-relaxed">
                       Doosre device se scan karke turant connect karo.
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => signaling.createRoom()}
-                    className="mt-5 w-full min-h-[44px] rounded-xl bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white shadow-xs hover:bg-zinc-800 active:scale-[0.98] transition cursor-pointer"
+                    className="mt-5 w-full min-h-[44px] rounded-xl bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-zinc-800 active:scale-[0.98] transition cursor-pointer"
                   >
                     Create Room
                   </button>
                 </div>
 
-                <div className="rounded-2xl border border-zinc-200/80 bg-white/80 p-5 flex flex-col justify-between shadow-xs sm:hover:shadow-md sm:hover:-translate-y-0.5 transition-all">
+                <div className="rounded-2xl border border-white/75 bg-white/55 backdrop-blur-md p-5 flex flex-col justify-between shadow-sm sm:hover:bg-white/70 sm:hover:shadow-md sm:hover:-translate-y-0.5 transition-all">
                   <div className="mb-4">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-500/10 text-indigo-700 mb-3.5">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-500/15 text-indigo-700 mb-3.5 ring-1 ring-indigo-500/20">
                       <Smartphone className="h-5 w-5" />
                     </div>
                     <h2 className="text-base font-semibold text-zinc-900">Scan or Enter Code</h2>
-                    <p className="text-xs text-zinc-500 mt-1 leading-relaxed">
+                    <p className="text-xs text-zinc-600 mt-1 leading-relaxed">
                       Camera se scan karo ya 6-letter code daalo.
                     </p>
                   </div>
