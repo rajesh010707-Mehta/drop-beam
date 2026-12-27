@@ -113,14 +113,6 @@ VITE_SUPABASE_ANON_KEY=your-anon-key`}
 
           {isConnected && (
             <div className="flex items-center gap-2 flex-wrap">
-              {rtc.emojis.length === 3 && (
-                <div
-                  className="clay-pill flex items-center gap-1 rounded-full bg-white/90 border border-zinc-200 px-2.5 py-1 text-sm"
-                  title="Verify these 3 emojis match on both devices"
-                >
-                  <span>{rtc.emojis.join(' ')}</span>
-                </div>
-              )}
               <div className="clay-pill inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-medium text-emerald-800">
                 <Lock className="h-3.5 w-3.5 shrink-0" />
                 <span className="hidden sm:inline">Private • End-to-End Encrypted</span>
