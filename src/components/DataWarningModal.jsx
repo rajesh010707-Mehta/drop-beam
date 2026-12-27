@@ -91,15 +91,15 @@ export function DataWarningModal({
                         : `Heads up: Ismein lagbhag ${formatBytes(totalBytes)} data lagega`}
                     </h2>
                     <p className="text-sm text-zinc-600 mt-1">
-                      Tumhara phone aur laptop alag-alag internet par hain. Bina data kharch kiye bhejne ke liye phone ka Hotspot on karke laptop connect kar lo.
+                      Dono devices alag network ya direct hotspot par hain. Bina data kharch kiye bhejne ke liye dono ko same Wi-Fi se connect karo.
                     </p>
                   </div>
                 </div>
 
                 {showSteps && (
                   <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-xs text-emerald-950 space-y-1.5">
-                    <p className="font-semibold">1. Phone ka Hotspot on karo.</p>
-                    <p className="font-semibold">2. Laptop ka Wi-Fi us Hotspot se connect kar lo.</p>
+                    <p className="font-semibold">1. Dono devices ko ek hi Wi-Fi se connect karo.</p>
+                    <p className="font-semibold">2. Direct hotspot par data lag sakta hai — Wi-Fi best hai.</p>
                     <p className="text-emerald-800 pt-1">
                       Page band mat karna — 2 second mein apne aap Free Mode par switch ho jayega.
                     </p>

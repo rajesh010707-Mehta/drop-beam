@@ -16,7 +16,7 @@ const MODE_CONFIG = {
   },
   relay: {
     label: 'Uses Data • Slow Speed',
-    subtext: 'Fast aur free transfer ke liye Hotspot use karo.',
+    subtext: 'Fast aur free transfer ke liye same Wi-Fi use karo.',
     badgeClass: 'bg-orange-50 border-orange-200 text-orange-800',
     icon: AlertTriangle,
     showAction: true,
