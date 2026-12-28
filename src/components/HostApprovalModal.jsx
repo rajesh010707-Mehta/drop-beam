@@ -20,11 +20,11 @@ export function HostApprovalModal({ request, onApprove, onReject }) {
             className="clay-card w-full max-w-sm rounded-2xl p-6"
           >
             <div className="flex items-center gap-3 mb-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-700">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500/20 to-teal-500/15 text-emerald-700 ring-1 ring-emerald-500/25">
                 <ShieldCheck className="h-5 w-5" />
               </div>
               <div>
-                <p className="text-xs font-medium uppercase tracking-wider text-zinc-500">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
                   New Device
                 </p>
                 <h2 className="text-base font-semibold text-zinc-900">
@@ -41,7 +41,7 @@ export function HostApprovalModal({ request, onApprove, onReject }) {
               <button
                 type="button"
                 onClick={onReject}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-sm font-medium text-zinc-700 hover:bg-zinc-50 active:scale-[0.99] transition"
+                className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/85 bg-white/75 px-4 py-2.5 text-sm font-medium text-zinc-700 shadow-xs hover:bg-white active:scale-[0.98] transition cursor-pointer"
               >
                 <X className="h-4 w-4" />
                 Reject
@@ -49,7 +49,7 @@ export function HostApprovalModal({ request, onApprove, onReject }) {
               <button
                 type="button"
                 onClick={onApprove}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-emerald-700 active:scale-[0.99] transition"
+                className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-4 py-2.5 text-sm font-semibold text-white shadow-md hover:from-emerald-500 hover:to-teal-500 active:scale-[0.98] transition cursor-pointer"
               >
                 <Check className="h-4 w-4" />
                 Allow
