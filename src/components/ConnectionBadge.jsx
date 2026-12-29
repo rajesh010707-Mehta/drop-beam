@@ -3,20 +3,20 @@ import { Wifi, Globe, AlertTriangle, Loader2 } from 'lucide-react'
 const MODE_CONFIG = {
   local: {
     label: 'Free Transfer • No Data',
-    subtext: 'Same Wi-Fi par ho — full speed, 0 MB data.',
+    subtext: 'Same Wi-Fi detected — full speed, 0 MB data.',
     badgeClass: 'bg-emerald-50 border-emerald-200 text-emerald-800',
     icon: Wifi,
   },
   internet: {
     label: 'Uses Internet Data',
-    subtext: 'Data bachana hai?',
+    subtext: 'Want to save data?',
     badgeClass: 'bg-amber-50 border-amber-200 text-amber-800',
     icon: Globe,
     showAction: true,
   },
   relay: {
     label: 'Uses Data • Slow Speed',
-    subtext: 'Fast aur free transfer ke liye same Wi-Fi use karo.',
+    subtext: 'Use the same Wi-Fi for fast, free transfers.',
     badgeClass: 'bg-orange-50 border-orange-200 text-orange-800',
     icon: AlertTriangle,
     showAction: true,
@@ -48,7 +48,7 @@ export function ConnectionBadge({ mode = 'checking', onShowFreeGuide }) {
                   onClick={onShowFreeGuide}
                   className="underline font-semibold hover:opacity-80 cursor-pointer"
                 >
-                  Free tarika dekho
+                  See free method
                 </button>
               )}
             </p>

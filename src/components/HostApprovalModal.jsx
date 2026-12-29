@@ -28,13 +28,13 @@ export function HostApprovalModal({ request, onApprove, onReject }) {
                   New Device
                 </p>
                 <h2 className="text-base font-semibold text-zinc-900">
-                  {request.deviceLabel} connect hona chahta hai
+                  {request.deviceLabel} wants to connect
                 </h2>
               </div>
             </div>
 
             <p className="text-sm text-zinc-600 mb-5">
-              Allow karne ke baad sirf yehi device aapke saath files aur clipboard share kar payega.
+              Once allowed, only this device will be able to share files and clipboard with you.
             </p>
 
             <div className="flex items-center gap-3">

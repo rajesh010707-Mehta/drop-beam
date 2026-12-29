@@ -122,13 +122,13 @@ export function useSignaling() {
         if (roleRef.current !== 'guest') return
         if (payload?.guestId !== selfIdRef.current) return
         setGuestStatus('rejected')
-        setGuestMessage('Connection request reject ho gayi.')
+        setGuestMessage('Connection request was declined.')
       })
       .on('broadcast', { event: 'room-locked' }, ({ payload }) => {
         if (roleRef.current !== 'guest') return
         if (payload?.guestId !== selfIdRef.current) return
         setGuestStatus('locked')
-        setGuestMessage('Yeh link ab active nahi hai — naya link maango.')
+        setGuestMessage('This link is no longer active — ask for a new one.')
       })
       .on('broadcast', { event: 'signal' }, ({ payload }) => {
         if (!payload) return
@@ -184,7 +184,7 @@ export function useSignaling() {
     const clean = normalizeRoomCode(rawCode)
     if (clean.length !== 6) {
       setGuestStatus('error')
-      setGuestMessage('6-character code sahi se daalo.')
+      setGuestMessage('Please enter a valid 6-character code.')
       return false
     }
     subscribeRoom(clean, 'guest')

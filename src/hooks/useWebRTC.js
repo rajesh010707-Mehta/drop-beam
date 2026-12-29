@@ -153,7 +153,7 @@ export function useWebRTC({ role, peerReady, sendSignal, registerSignalHandler }
 
     dc.onerror = () => {
       setStatus('error')
-      setErrorMessage('Connection mein dikkat aayi — dobara connect karo.')
+      setErrorMessage('Connection lost — please reconnect.')
     }
 
     dc.onmessage = (event) => {
@@ -238,7 +238,7 @@ export function useWebRTC({ role, peerReady, sendSignal, registerSignalHandler }
         scheduleModeCheck(pc)
       } else if (pc.connectionState === 'failed') {
         setStatus('error')
-        setErrorMessage('Device se connect nahi ho paya — same Wi-Fi ya Hotspot try karo.')
+        setErrorMessage('Could not connect to the device — try using the same Wi-Fi.')
       } else if (pc.connectionState === 'disconnected') {
         setStatus('disconnected')
       }
@@ -276,7 +276,7 @@ export function useWebRTC({ role, peerReady, sendSignal, registerSignalHandler }
           .catch(() => {
             if (!cancelled) {
               setStatus('error')
-              setErrorMessage('Connection start nahi ho paya — naya link banao.')
+              setErrorMessage('Could not start connection — please create a new link.')
             }
           })
       }
@@ -314,7 +314,7 @@ export function useWebRTC({ role, peerReady, sendSignal, registerSignalHandler }
         } catch {
           if (!cancelled) {
             setStatus('error')
-            setErrorMessage('Connection complete nahi ho paya — dobara try karo.')
+            setErrorMessage('Could not complete connection — please try again.')
           }
         }
       } else if (kind === 'answer' && data) {
@@ -325,7 +325,7 @@ export function useWebRTC({ role, peerReady, sendSignal, registerSignalHandler }
         } catch {
           if (!cancelled) {
             setStatus('error')
-            setErrorMessage('Connection complete nahi ho paya — dobara try karo.')
+            setErrorMessage('Could not complete connection — please try again.')
           }
         }
       } else if (kind === 'ice' && data) {

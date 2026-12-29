@@ -18,7 +18,7 @@ export function QRConnect({ roomCode, secondsLeft, expired, status, onNewRoom, o
   }
 
   function handleShareWhatsApp() {
-    const text = `DropBeam par connect karo: ${shareUrl}`
+    const text = `Connect on DropBeam: ${shareUrl}`
     if (navigator.share) {
       navigator.share({ title: 'DropBeam', text, url: shareUrl }).catch(() => {
         window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer')
@@ -32,7 +32,7 @@ export function QRConnect({ roomCode, secondsLeft, expired, status, onNewRoom, o
     return (
       <div className="text-center py-8 space-y-4">
         <p className="text-sm font-medium text-zinc-700">
-          Yeh code expire ho gaya hai.
+          This code has expired.
         </p>
         <button
           type="button"
@@ -40,7 +40,7 @@ export function QRConnect({ roomCode, secondsLeft, expired, status, onNewRoom, o
           className="inline-flex items-center gap-2 rounded-xl bg-zinc-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-zinc-800 transition"
         >
           <RefreshCw className="h-4 w-4" />
-          New QR Banao
+          Generate New QR
         </button>
       </div>
     )
@@ -57,7 +57,7 @@ export function QRConnect({ roomCode, secondsLeft, expired, status, onNewRoom, o
 
       <div className="space-y-1.5">
         <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
-          Ya yeh code daalo
+          Or enter this code
         </p>
         <button
           type="button"

@@ -55,7 +55,7 @@ export function DataWarningModal({
                   </div>
                   <div>
                     <h2 className="text-base font-semibold text-emerald-900">
-                      Free Mode on ho gaya! Ab 0 MB data lagega.
+                      Free Mode is on! Transfers now use 0 MB of data.
                     </h2>
                   </div>
                 </div>
@@ -87,21 +87,21 @@ export function DataWarningModal({
                   <div>
                     <h2 className="text-base font-semibold text-zinc-900">
                       {guideOnly
-                        ? 'Bina data kharch kiye file bhejo'
-                        : `Heads up: Ismein lagbhag ${formatBytes(totalBytes)} data lagega`}
+                        ? 'Send files without using data'
+                        : `Heads up: This will use about ${formatBytes(totalBytes)} of data`}
                     </h2>
                     <p className="text-sm text-zinc-600 mt-1">
-                      Dono devices alag network ya direct hotspot par hain. Bina data kharch kiye bhejne ke liye dono ko same Wi-Fi se connect karo.
+                      Both devices are on different networks or a direct hotspot. Connect both to the same Wi-Fi to send without using mobile data.
                     </p>
                   </div>
                 </div>
 
                 {showSteps && (
                   <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-xs text-emerald-950 space-y-1.5">
-                    <p className="font-semibold">1. Dono devices ko ek hi Wi-Fi se connect karo.</p>
-                    <p className="font-semibold">2. Direct hotspot par data lag sakta hai — Wi-Fi best hai.</p>
+                    <p className="font-semibold">1. Connect both devices to the same Wi-Fi network.</p>
+                    <p className="font-semibold">2. Direct hotspot may use mobile data — Wi-Fi works best.</p>
                     <p className="text-emerald-800 pt-1">
-                      Page band mat karna — 2 second mein apne aap Free Mode par switch ho jayega.
+                      Keep this page open — it will switch to Free Mode automatically in a couple of seconds.
                     </p>
                   </div>
                 )}
@@ -114,7 +114,7 @@ export function DataWarningModal({
                         onClick={() => setShowSteps(true)}
                         className="flex-1 rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-sm font-medium text-zinc-800 hover:bg-zinc-50 transition"
                       >
-                        Free Tarika Dekho
+                        See Free Method
                       </button>
                     )}
                     <button
@@ -122,7 +122,7 @@ export function DataWarningModal({
                       onClick={onProceed}
                       className="flex-1 rounded-xl bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-zinc-800 transition"
                     >
-                      Koi Baat Nahi, Bhej Do
+                      Send Anyway
                     </button>
                   </div>
                 )}

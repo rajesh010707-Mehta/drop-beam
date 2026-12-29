@@ -139,7 +139,7 @@ VITE_SUPABASE_ANON_KEY=your-anon-key`}
                     </div>
                     <h2 className="text-base font-semibold text-zinc-900">Show QR / Code</h2>
                     <p className="text-xs text-zinc-600 mt-1.5 leading-relaxed">
-                      Doosre device se scan karke turant connect karo.
+                      Scan from another device to connect instantly.
                     </p>
                   </div>
                   <button
@@ -158,7 +158,7 @@ VITE_SUPABASE_ANON_KEY=your-anon-key`}
                     </div>
                     <h2 className="text-base font-semibold text-zinc-900">Scan or Enter Code</h2>
                     <p className="text-xs text-zinc-600 mt-1.5 leading-relaxed">
-                      Camera se scan karo ya 6-letter code daalo.
+                      Scan with your camera or enter the 6-letter code.
                     </p>
                   </div>
                   <QRScanner initialCode={initialJoinCode} onJoin={signaling.joinRoom} />
@@ -249,7 +249,7 @@ VITE_SUPABASE_ANON_KEY=your-anon-key`}
               <textarea
                 value={rtc.clipboardText}
                 onChange={(e) => rtc.sendClipboard(e.target.value)}
-                placeholder="Yahan kuch bhi paste ya type karo — doosre device par turant dikhega..."
+                placeholder="Paste or type anything here — it will appear instantly on the other device..."
                 rows={3}
                 className="w-full rounded-xl border border-white/80 bg-white/70 p-3 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:bg-white/90 resize-none transition"
               />

@@ -62,7 +62,7 @@ export function QRScanner({ initialCode = '', onJoin }) {
       )
       .catch(() => {
         if (active) {
-          setScanError('Camera access nahi mila — neeche 6-letter code daal kar connect karo.')
+          setScanError('Camera access denied — enter the 6-letter code below to connect.')
           stopScanner()
         }
       })
@@ -94,7 +94,7 @@ export function QRScanner({ initialCode = '', onJoin }) {
             </button>
           </div>
           <p className="text-center text-xs text-zinc-500">
-            Doosre device ke QR par camera rakho
+            Point your camera at the QR code on the other device
           </p>
         </div>
       ) : (
